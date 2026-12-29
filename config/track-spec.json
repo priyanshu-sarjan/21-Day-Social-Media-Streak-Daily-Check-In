@@ -1,0 +1,14 @@
+{
+  "project": "AgriFresh Cold Chain AI",
+  "challenge": "21-Day Social Media Streak - Daily Check-In",
+  "build_stage": "L1 · Problem & Track Picked",
+  "track": "sub-200ms real-time inference",
+  "target_latency_ms": 200,
+  "problem_statement": "Prevent post-harvest spoilage by detecting live cold-chain temperature spikes and triggering fast agentic routing alerts within a sub-200ms inference budget.",
+  "architecture_decision": {
+    "hot_path": "fast agentic routing",
+    "avoided_on_hot_path": "standard RAG pipeline",
+    "rationale": "Standard RAG pipelines are too slow for live cold-chain temperature alerts; fast agentic routing is essential when perishables spike above safe thresholds."
+  },
+  "updated_at": "2026-12-29"
+}
