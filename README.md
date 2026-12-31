@@ -6,11 +6,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Current Day | Day 1 / 21 |
-| Current Build Stage | **L1 · Problem & Track Picked** |
-| Total Coins Earned | **5 coins** |
+| Current Day | Day 2 / 21 |
+| Current Build Stage | **L2 · Architecture & PRD Ready** |
+| Confirmed Coins Earned | **5 coins** *(Day 2 coin count pending confirmation)* |
 | Selected Track | Sub-200ms Real-Time Inference |
-| Goal | Prevent post-harvest spoilage with fast agentic cold-chain alerts |
+| Goal | Prevent post-harvest spoilage with decoupled anomaly detection, sub-200ms Moss inference retrieval, and automated alert routing |
 
 ---
 
@@ -18,19 +18,16 @@
 
 Post-harvest spoilage occurs when perishable agricultural produce is exposed to temperature excursions during storage and transit. Slow alerting pipelines delay corrective action until quality degradation is already underway.
 
-**AgriFresh Cold Chain AI** focuses on **real-time temperature anomaly detection and fast agentic alert routing** under a **sub-200ms inference target** so cold-chain operators receive immediate, actionable guidance the moment conditions drift above safe thresholds.
+**AgriFresh Cold Chain AI** decouples **real-time sensor telemetry anomaly detection** from slow multi-hop RAG calls, pairing a **sub-200ms Moss inference retrieval** hot path with automated spoilage alert routing so operators can act immediately when conditions drift above safe thresholds.
 
 ---
 
-## Selected Track & Core Insight
+## Key Docs
 
-- **Track:** Sub-200ms Real-Time Inference
-- **Why not standard RAG on the hot path?**
-  Standard Retrieval-Augmented Generation (RAG) pipelines introduce multi-step latency (embedding generation, vector search, document assembly, and long-context LLM decoding). That works well for offline diagnostics, SOP lookups, and post-incident reports, but it is **too slow for live cold-chain temperature alerts**.
-- **Design direction:**
-  Use **fast agentic routing** on the alert path so threshold breaches trigger immediate, lightweight decisions first, reserving deeper retrieval and analysis for asynchronous follow-up.
-
-See [docs/DAY_01_PROBLEM_AND_TRACK.md](docs/DAY_01_PROBLEM_AND_TRACK.md) and [docs/ARCHITECTURE_SKETCH.md](docs/ARCHITECTURE_SKETCH.md) for the Day 1 specification and flow diagram.
+- **PRD (L2):** [docs/PRD.md](docs/PRD.md)
+- **System Architecture (L2):** [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md)
+- **Track & Problem Notes (L1):** [docs/DAY_01_PROBLEM_AND_TRACK.md](docs/DAY_01_PROBLEM_AND_TRACK.md)
+- **Initial Routing Sketch (L1):** [docs/ARCHITECTURE_SKETCH.md](docs/ARCHITECTURE_SKETCH.md)
 
 ---
 
@@ -41,12 +38,15 @@ See [docs/DAY_01_PROBLEM_AND_TRACK.md](docs/DAY_01_PROBLEM_AND_TRACK.md) and [do
 ├── README.md                          # Project overview & 21-day streak tracker
 ├── streak_log.json                    # Structured machine-readable check-in log
 ├── config/
-│   └── track-spec.json                # Locked L1 problem statement & SLA target
+│   └── track-spec.json                # Locked track, latency target & L2 artifacts
 ├── check-ins/
-│   └── day-01.md                      # Day 1 daily check-in (+5 coins)
+│   ├── day-01.md                      # Day 1 daily check-in (+5 coins)
+│   └── day-02.md                      # Day 2 daily check-in (L2)
 └── docs/
-    ├── DAY_01_PROBLEM_AND_TRACK.md    # Problem statement & track selection notes
-    └── ARCHITECTURE_SKETCH.md         # Fast agentic routing vs standard RAG sketch
+    ├── DAY_01_PROBLEM_AND_TRACK.md    # L1 problem statement & track notes
+    ├── ARCHITECTURE_SKETCH.md         # L1 fast routing vs standard RAG sketch
+    ├── PRD.md                         # L2 Product Requirements Document
+    └── SYSTEM_ARCHITECTURE.md         # L2 detailed system architecture & latency budget
 ```
 
 ---
@@ -56,4 +56,5 @@ See [docs/DAY_01_PROBLEM_AND_TRACK.md](docs/DAY_01_PROBLEM_AND_TRACK.md) and [do
 | Day | Coins | Build Stage | Summary | Log |
 | --- | :---: | --- | --- | --- |
 | Day 1 | +5 | L1 · Problem & Track Picked | Locked in AgriFresh Cold Chain AI problem statement and sub-200ms real-time inference track. | [day-01.md](check-ins/day-01.md) |
-| Day 2–21 | — | Pending | To be added daily. | — |
+| Day 2 | TBD | L2 · Architecture & PRD Ready | Designed system architecture & PRD covering real-time telemetry ingestion, sub-200ms Moss inference retrieval, and automated spoilage alert routing. | [day-02.md](check-ins/day-02.md) |
+| Day 3–21 | — | Pending | To be added daily. | — |

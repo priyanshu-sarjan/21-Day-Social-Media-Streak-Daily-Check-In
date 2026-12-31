@@ -1,14 +1,20 @@
 {
   "project": "AgriFresh Cold Chain AI",
   "challenge": "21-Day Social Media Streak - Daily Check-In",
-  "build_stage": "L1 · Problem & Track Picked",
+  "build_stage": "L2 · Architecture & PRD Ready",
   "track": "sub-200ms real-time inference",
   "target_latency_ms": 200,
+  "retrieval_layer": "Moss (sub-200ms inference retrieval)",
   "problem_statement": "Prevent post-harvest spoilage by detecting live cold-chain temperature spikes and triggering fast agentic routing alerts within a sub-200ms inference budget.",
   "architecture_decision": {
-    "hot_path": "fast agentic routing",
-    "avoided_on_hot_path": "standard RAG pipeline",
-    "rationale": "Standard RAG pipelines are too slow for live cold-chain temperature alerts; fast agentic routing is essential when perishables spike above safe thresholds."
+    "hot_path": "telemetry ingestion -> decoupled anomaly detection -> sub-200ms Moss inference retrieval -> automated spoilage alert routing",
+    "cold_path": "async multi-hop RAG and post-incident enrichment",
+    "avoided_on_hot_path": "standard multi-hop RAG pipeline",
+    "rationale": "Decoupling cold-chain anomaly detection from slow multi-hop RAG calls—using low-latency inference paths—keeps alert pipelines responsive even as telemetry volume scales."
   },
-  "updated_at": "2026-12-29"
+  "artifacts": {
+    "prd": "docs/PRD.md",
+    "system_architecture": "docs/SYSTEM_ARCHITECTURE.md"
+  },
+  "updated_at": "2026-12-31"
 }
